@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle Deslizante 15</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🧩 Slide 🧩</h1>
+
+        <div class="controls-top">
+            <button id="infoBtn" class="icon-btn" title="Información">
+                <span class="icon">ℹ️</span>
+            </button>
+            <button id="themeBtn" class="icon-btn" title="Cambiar tema">
+                <span class="icon">🌓</span>
+            </button>
+            <button id="volumeBtn" class="icon-btn" title="Sonido">
+                <span class="icon">🔊</span>
+            </button>
+        </div>
+
+        <div class="stats-container">
+            <div id="moveCounter" class="stat-box">Movimientos: 0</div>
+            <div id="timeCounter" class="stat-box">Tiempo: 0:00</div>
+        </div>
+
+        <div class="game-wrapper">
+            <div class="center-content">
+                <div class="game-container">
+                    <div id="grid" class="grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <select id="sizeSelector" class="size-selector">
+                <option value="4">4x4 (15 fichas)</option>
+                <option value="5">5x5 (24 fichas)</option>
+                <option value="6">6x6 (35 fichas)</option>
+                <option value="7">7x7 (48 fichas)</option>
+                <option value="8">8x8 (63 fichas)</option>
+                <option value="9">9x9 (80 fichas)</option>
+                <option value="10">10x10 (99 fichas)</option>
+            </select>
+            <button id="resetBtn" class="btn btn-reset">Nuevo Juego</button>
+        </div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <!-- Modal de Victoria -->
+    <div id="winModal" class="modal">
+        <div class="modal-content win-modal">
+            <div class="modal-header">
+                <h2>🎉 ¡Felicidades! 🎉</h2>
+                <button class="close-btn" id="closeWinBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="win-animation">
+                    <div class="trophy">🏆</div>
+                </div>
+                <h3>¡Has completado el puzzle!</h3>
+                <p class="win-stats">
+                    <strong>Movimientos:</strong> <span id="winMoves">0</span><br>
+                    <strong>Tiempo:</strong> <span id="winTime">0:00</span><br>
+                    <strong>¡Excelente trabajo!</strong>
+                </p>
+                <button class="btn btn-play-again" id="playAgainBtn">Jugar de Nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Información -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📖 Información del Juego</h2>
+                <button class="close-btn" id="closeInfoBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>🎮 Reglas del Juego</h3>
+                <ul class="rules-list">
+                    <li>🧩 Ordena los números del 1 al 15 en un tablero 4x4</li>
+                    <li>🔳 Hay una casilla vacía que permite mover las piezas</li>
+                    <li>👆 Haz click en una casilla adyacente al espacio vacío para moverla</li>
+                    <li>🎯 El objetivo es ordenar: 1-4, 5-8, 9-12, 13-15 y vacío</li>
+                    <li>🔄 Usa "Nuevo Juego" para mezclar el puzzle de nuevo</li>
+                    <li>🌓 Cambia entre modo claro y oscuro</li>
+                    <li>🔊 Activa o desactiva los sonidos</li>
+                </ul>
+
+                <h3>👨‍💻 Información</h3>
+                <p><strong>Juego:</strong> Slide </p>
+                <p><strong>Versión:</strong> 1.0.0</p>
+                <p><strong>Autor:</strong> Carlos</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
